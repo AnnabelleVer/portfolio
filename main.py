@@ -55,12 +55,35 @@ def home():
         },
         {
             "title": "Languages",
-            "desc": "Russian, English and German"
+            "desc": [
+                "Russian — Native",
+                "English — Intermediate",
+                "German — B1"
+            ]
+        }
+    ]
+    projects = [
+        {
+            "title": "MoonBrew Coffee Website",
+            "desc": "A coffee shop website concept with a warm visual style, menu sections, and a contact-focused layout."
+        },
+        {
+            "title": "Photographer Portfolio Website",
+            "desc": "A portfolio website for presenting photography work with a clean gallery structure and responsive pages."
+        },
+        {
+            "title": "Flask Portfolio Website",
+            "desc": "This personal portfolio built with Flask, deployed on Railway, and connected to an email contact form."
+        },
+        {
+            "title": "IPTVru",
+            "desc": "A web project focused on IPTV content presentation and user-friendly access to media information."
         }
     ]
     return render_template(
         "index.html",
         skills=skills,
+        projects=projects,
     )
 
 if __name__ == '__main__':
