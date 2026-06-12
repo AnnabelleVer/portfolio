@@ -20,6 +20,21 @@
         GitHub
     </a>
 </div>
+    <section style="max-width: 900px; margin: 20px auto 60px; padding: 0 40px;">
+        <h2 style="margin-bottom:20px;text-align:center;">About Me</h2>
+        <p class="glass" style="padding: 35px; font-size: 1.1rem; line-height: 1.7; opacity: 0.9;">
+            {{ about }}
+        </p>
+    </section>
+    <h2 style="margin-bottom:10px;text-align:center;">Tech Stack</h2>
+    <section class="grid">
+{% for tech in tech_stack %}
+<div class="project-card glass animate_animated animate_fadeInUp"
+     style="padding: 25px; text-align: center; animation-delay: {{ loop.index * 0.1 }}s;">
+    <h3 style="margin: 0;">{{ tech }}</h3>
+</div>
+{% endfor %}
+    </section>
     <h2 style="margin-bottom:10px;text-align:center;">Skills</h2>
     <section class="grid">
 {% for skill in skills %}

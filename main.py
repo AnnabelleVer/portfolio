@@ -25,6 +25,22 @@ load_env_file()
 
 @app.route('/')
 def home():
+    about = (
+        "I am a junior Python developer and IT STEP Academy student building web applications with Flask, "
+        "HTML, CSS, and JavaScript. My background in biophysics helps me approach problems analytically, "
+        "while my current focus is backend development, clean user interfaces, and practical portfolio projects."
+    )
+    tech_stack = [
+        "Python",
+        "Flask",
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "SQL",
+        "Git",
+        "GitHub",
+        "Railway"
+    ]
     skills = [
         {
             "title": "Python & Backend Development",
@@ -39,13 +55,12 @@ def home():
             "desc": "IT STEP Academy Student, Web Applications, Portfolio Projects"
         },
         {
-            "title": "Fun Facts",
+            "title": "Personal Interests",
             "desc": [
-                "🏐 Volleyball enthusiast",
-                "🚶 55,000 steps in one day",
-                "🇩🇪 Learning German",
-                "☕ Powered by coffee",
-                "💡 Always learning something new"
+                "Volleyball enthusiast",
+                "55,000 steps in one day",
+                "Learning German",
+                "Always learning something new"
             ]
         },
         {
@@ -82,7 +97,9 @@ def home():
     ]
     return render_template(
         "index.html",
+        about=about,
         skills=skills,
+        tech_stack=tech_stack,
         projects=projects,
     )
 
