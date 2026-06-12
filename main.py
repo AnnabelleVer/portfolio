@@ -1,6 +1,6 @@
 import os
 
-from flask import Flask, flash, render_template
+from flask import Flask, render_template
 
 app = Flask(__name__)
 app.secret_key = os.environ.get("SECRET_KEY", "super_secret_key")
@@ -61,7 +61,6 @@ def home():
     return render_template(
         "index.html",
         skills=skills,
-        web3forms_access_key=os.environ.get("WEB3FORMS_ACCESS_KEY", ""),
     )
 
 if __name__ == '__main__':

@@ -44,10 +44,8 @@
         </div>
 {% endif %}
 {% endwith %}
-    <form action="https://api.web3forms.com/submit" method="POST" class="glass" style="padding: 40px; display: flex; flex-direction: column; gap: 20px;">
-        <input type="hidden" name="access_key" value="{{ web3forms_access_key }}">
-        <input type="hidden" name="subject" value="Новое сообщение с сайта-визитки">
-        <input type="hidden" name="from_name" value="Portfolio contact form">
+    <form action="https://formspree.io/f/mkoapwdw" method="POST" class="glass" style="padding: 40px; display: flex; flex-direction: column; gap: 20px;">
+        <input type="hidden" name="_subject" value="Новое сообщение с сайта-визитки">
 
         <input type="text" name="name" placeholder="Ваше имя" required
                style="background: transparent; border: 1px solid rgba(255,255,255,0.2); padding: 15px; border-radius: 10px; color: white;">
