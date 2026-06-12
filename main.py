@@ -96,10 +96,6 @@ def home():
         {
             "title": "Flask Portfolio Website",
             "desc": "This personal portfolio built with Flask, deployed on Railway, and connected to an email contact form."
-        },
-        {
-            "title": "IPTVru",
-            "desc": "A web project focused on IPTV content presentation and user-friendly access to media information."
         }
     ]
     return render_template(
