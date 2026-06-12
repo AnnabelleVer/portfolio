@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+
+{% block content %}
+<style>
+    .hero { min-height: 50vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
+    h1 { font-size: 5rem; margin: 0; background: linear-gradient(to right, #fff, #888); -webkit-background-clip: text; color: transparent; }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; padding: 50px; max-width: 1200px; margin: auto; }
+    .project-card { padding: 40px; transition: 0.4s; cursor: pointer; }
+    .project-card:hover { transform: translateY(-15px); background: rgba(255, 255, 255, 0.08); }
+</style>
+
+<div class="hero animate__animated animate__fadeInDown">
+    <h1> Shrainer Anna </h1>
+    <p style="font-size: 1.5rem; opacity: 0.7;">
+        Software Developer & IT Student
+    </p>
+</div>
+    <section class="grid">
+{% for skill in skills %}
+<div class="project-card glass animate_animated animate_fadeInUp"
+     style="animation-delay: {{ loop.index * 0.2 }}s;">
+    <h3>{{ skill.title }}</h3>
+
+{% if skill.desc is string %}
+    <p>{{ skill.desc }}</p>
+{% else %}
+    <ul>
+        {% for item in skill.desc %}
+            <li>{{ item }}</li>
+        {% endfor %}
+    </ul>
+{% endif %}
+    </p>
+</div>
+{% endfor %}
+    </section>
+<section style="margin:80px 0;">
+    <h2 style="margin-bottom:30px;text-align:center;">Связаться со мной</h2>
+    {% with messages = get_flashed_messages() %}
+    {% if messages %}
+    <div class="glass" style="padding: 20px; margin-bottom: 20px; border-color: #22c55e;">
+            {{ messages[0] }}
+        </div>
+{% endif %}
+{% endwith %}
+    <form action="https://api.web3forms.com/submit" method="POST" class="glass" style="padding: 40px; display: flex; flex-direction: column; gap: 20px;">
+        <input type="hidden" name="access_key" value="{{ web3forms_access_key }}">
+        <input type="hidden" name="subject" value="Новое сообщение с сайта-визитки">
+        <input type="hidden" name="from_name" value="Portfolio contact form">
+
+        <input type="text" name="name" placeholder="Ваше имя" required
+               style="background: transparent; border: 1px solid rgba(255,255,255,0.2); padding: 15px; border-radius: 10px; color: white;">
+
+        <input type="email" name="email" placeholder="Ваш Email" required
+               style="background: transparent; border: 1px solid rgba(255,255,255,0.2); padding: 15px; border-radius: 10px; color: white;">
+
+        <textarea name="message" placeholder="Ваше сообщение" rows="5" required
+                  style="background: transparent; border: 1px solid rgba(255,255,255,0.2); padding: 15px; border-radius: 10px; color: white;"></textarea>
+
+        <button type="submit"
+                style="background: #38bdf8; border: none; padding: 15px; border-radius: 10px; color: #000; font-weight: bold; cursor: pointer;">
+            Отправить сообщение
+        </button>
+    </form>
+</section>
+    <div style="text-align: center; padding: 50px;">
+   <a href="mailto:anna.shrainer@gmail.com" class="glass" style="padding: 15px 40px; text-decoration: none; color: white; display: inline-block;">
+    Связаться со мной
+</a>
+</div>
+{% endblock %}
+
