@@ -61,6 +61,12 @@
      style="animation-delay: {{ loop.index * 0.2 }}s;">
     <h3>{{ project.title }}</h3>
     <p>{{ project.desc }}</p>
+    {% if project.url %}
+    <a href="{{ project.url }}" target="_blank" rel="noopener noreferrer"
+       style="margin-top: 15px; color: #38bdf8; font-weight: bold; display: inline-block; text-decoration: none;">
+        Live Demo
+    </a>
+    {% endif %}
 </div>
 {% endfor %}
     </section>

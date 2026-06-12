@@ -80,11 +80,18 @@ def home():
     projects = [
         {
             "title": "MoonBrew Coffee Website",
-            "desc": "A coffee shop website concept with a warm visual style, menu sections, and a contact-focused layout."
+            "desc": "A coffee shop website concept with a warm visual style, menu sections, and a contact-focused layout.",
+            "url": "https://annabellever.github.io/moonbrew-site/"
         },
         {
             "title": "Photographer Portfolio Website",
-            "desc": "A portfolio website for presenting photography work with a clean gallery structure and responsive pages."
+            "desc": "A portfolio website for presenting photography work with a clean gallery structure and responsive pages.",
+            "url": "https://turar-8wkd.vercel.app/"
+        },
+        {
+            "title": "Tihaya Planeta Photography Website",
+            "desc": "A second photography-focused website with a quiet visual mood, portfolio presentation, and responsive layout.",
+            "url": "https://tihayaplaneta.vercel.app/"
         },
         {
             "title": "Flask Portfolio Website",
